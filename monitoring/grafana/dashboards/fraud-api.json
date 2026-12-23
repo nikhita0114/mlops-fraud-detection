@@ -28,7 +28,7 @@
         "type": "stat",
         "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
         "targets": [{
-          "expr": "rate(predictions_total{result=\"fraud\"}[5m]) / rate(predictions_total[5m]) * 100",
+          "expr": "sum(rate(predictions_total{result=\"fraud\"}[5m])) / sum(rate(predictions_total[5m])) * 100",
           "legendFormat": "fraud %"
         }],
         "options": { "colorMode": "background" },
