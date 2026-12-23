@@ -16,9 +16,9 @@ groups:
 
       - alert: HighFraudRate
         expr: >
-          rate(predictions_total{result="fraud"}[5m])
+          sum(rate(predictions_total{result="fraud"}[5m]))
           /
-          rate(predictions_total[5m]) > 0.5
+          sum(rate(predictions_total[5m])) > 0.5
         for: 2m
         labels:
           severity: warning
